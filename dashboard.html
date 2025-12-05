@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Urban Flow Studio - Beat Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-main">
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-navbar border-bottom border-neon">
+    <div class="container-fluid">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="dashboard.html">
+        <div class="logo-circle-sm">
+          <span class="logo-headphones-sm">&#127911;</span>
+        </div>
+        <span class="fw-bold">Urban Flow Studio</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="dashboard.html">Beat Store</a></li>
+          <li class="nav-item"><a class="nav-link" href="licencias.html">Licencias</a></li>
+          <li class="nav-item"><a class="nav-link" href="cuenta.html">Mi Cuenta</a></li>
+        </ul>
+
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-neon btn-sm position-relative"
+                  type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+            Carrito
+            <span id="cartCount"
+                  class="badge bg-neon text-dark position-absolute top-0 start-100 translate-middle">
+              0
+            </span>
+          </button>
+          <button class="btn btn-outline-light btn-sm" id="logoutBtn">Cerrar sesión</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO -->
+  <main class="container py-4">
+
+    <header class="mb-4">
+      <h1 class="h3 text-white">Beat Store</h1>
+      <p class="text-light">Explora beats por género, escucha y agrega al carrito.</p>
+    </header>
+
+    <!-- FILTROS -->
+    <div class="row mb-4 g-3">
+      <div class="col-md-6">
+        <input type="text" id="searchInput" class="form-control input-dark" placeholder="Buscar beat..." />
+      </div>
+      <div class="col-md-6">
+        <select id="genreFilter" class="form-select input-dark">
+          <option value="all">Todos los géneros</option>
+          <option value="Trap">Trap</option>
+          <option value="Drill">Drill</option>
+          <option value="Reggaetón">Reggaetón</option>
+          <option value="R&B">R&B</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- AQUÍ VAN LOS BEATS -->
+    <section id="beatsContainer" class="mb-5"></section>
+  </main>
+
+  <!-- OFFCANVAS CARRITO -->
+  <div class="offcanvas offcanvas-end text-bg-dark" tabindex="-1" id="cartOffcanvas">
+    <div class="offcanvas-header border-bottom border-secondary">
+      <h5 class="offcanvas-title">Carrito de compras</h5>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <ul id="cartItems" class="list-group list-group-flush mb-3"></ul>
+      <div class="mt-auto pt-3 border-top border-secondary">
+        <div class="d-flex justify-content-between text-white mb-2">
+          <span>Total:</span>
+          <strong id="cartTotal">$0 COP</strong>
+        </div>
+        <div class="d-flex flex-column gap-2">
+          <button id="checkoutBtn" class="btn btn-neon w-100">Finalizar compra</button>
+          <button id="clearCartBtn" class="btn btn-outline-light btn-sm w-100">Vaciar carrito</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/beats.js"></script>
+</body>
+</html>
+
